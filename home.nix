@@ -113,7 +113,6 @@ in
     pkgs.utm
     pkgs.rectangle
     pkgs.age-plugin-se
-    pkgs.secretive
     pkgs.vlc-bin
     pkgs.rapidraw
     pkgs.fixepub
