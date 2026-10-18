@@ -137,7 +137,7 @@ Athena builds also depend on network access to `athena.fibo` and SSH authenticat
 | [darwin.nix](darwin.nix) | macOS preferences, Nix services, fonts, and system configuration |
 | [packages.nix](packages.nix) | Machine-wide packages |
 | [home.nix](home.nix) | User packages, shell, editor, Git, SSH, and terminal settings |
-| [starship.toml](starship.toml) | Prompt configuration |
+| [starship.nix](starship.nix) | Prompt configuration |
 | [modules/build-machines.nix](modules/build-machines.nix) | VZ guest resources and Athena build routing |
 | [modules/niks3.nix](modules/niks3.nix) | Cache access, uploads, and token decryption |
 | [modules/sync-flake-lock-from-darwin.nix](modules/sync-flake-lock-from-darwin.nix) | Helper for sharing the pinned nixpkgs revision |

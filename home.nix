@@ -390,7 +390,7 @@ in
   programs.starship = {
     enable = true;
     enableFishIntegration = true;
-    settings = lib.importTOML ./starship.toml;
+    settings = import ./starship.nix;
   };
 
   # Omit Darwin-only options entirely when evaluating on Linux.
