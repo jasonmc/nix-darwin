@@ -400,7 +400,10 @@ in
   programs.starship = {
     enable = true;
     enableFishIntegration = true;
-    settings = import ./starship.nix;
+    settings = import ./starship.nix {
+      inherit lib;
+      inherit (pkgs) starship;
+    };
   };
 
   # Omit Darwin-only options entirely when evaluating on Linux.
