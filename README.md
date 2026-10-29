@@ -134,8 +134,7 @@ Athena builds also depend on network access to `athena.fibo` and SSH authenticat
 | --- | --- |
 | [flake.nix](flake.nix) | Inputs, overlays, and the `Jasons-MacBook-Pro` output |
 | [flake.lock](flake.lock) | Exact dependency revisions |
-| [darwin.nix](darwin.nix) | macOS preferences, Nix services, fonts, and system configuration |
-| [packages.nix](packages.nix) | Machine-wide packages |
+| [darwin.nix](darwin.nix) | macOS preferences, machine-wide packages, Nix services, fonts, and system configuration |
 | [home.nix](home.nix) | User packages, shell, editor, Git, SSH, and terminal settings |
 | [starship.nix](starship.nix) | Prompt configuration |
 | [modules/build-machines.nix](modules/build-machines.nix) | VZ guest resources and Athena build routing |

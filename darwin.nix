@@ -1,29 +1,16 @@
 {
   config,
-  lib,
   pkgs,
   ...
 }:
 
-let
-  configuredPackages = import ./packages.nix { inherit pkgs; };
-  duplicatePackageNames =
-    lib.pipe configuredPackages [
-      (map lib.getName)
-      (builtins.groupBy (name: name))
-      (lib.filterAttrs (_: names: builtins.length names > 1))
-      builtins.attrNames
-    ];
-in
 {
-  # List packages installed in system profile. To search by name, run:
-  # $ nix-env -qaP | grep wget
-  environment.systemPackages = lib.unique configuredPackages;
-  assertions = [
-    {
-      assertion = duplicatePackageNames == [ ];
-      message = "Duplicate entries in packages.nix: ${lib.concatStringsSep ", " duplicatePackageNames}";
-    }
+  # Machine-wide networking, login shell, and diagnostics.
+  environment.systemPackages = [
+    pkgs.tailscale
+    pkgs.fish
+    pkgs.mosh
+    pkgs.openssh
   ];
 
   fonts = {
