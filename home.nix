@@ -177,7 +177,7 @@ in
   };
 
   programs.htop.enable = true;
-  programs.tmux.enable = true;
+  programs.tmux = import ./tmux.nix { inherit config lib pkgs; };
   programs.gh.enable = isDarwin;
 
   programs.bat = {

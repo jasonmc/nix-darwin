@@ -94,6 +94,42 @@ sync-flake-lock-from-darwin /path/to/another/flake
 
 It uses the installed snapshot, so switch after updating this repository before using the helper to propagate the new pin.
 
+## Using tmux
+
+The tmux configuration takes inspiration from [Oh My Tmux](https://github.com/gpakosz/.tmux),
+with the [Catppuccin Mocha theme](https://github.com/catppuccin/tmux), rounded window
+tabs, mouse support, and Emacs-style copy mode. Start it with
+`tmux new -As work`; detach with `Ctrl-b d` and use the same command to reconnect.
+
+Press `Ctrl-b`, release it, then use:
+
+| Key | Action |
+| --- | --- |
+| `c` | New window in the current directory |
+| `\|` / `-` | Split side by side / top and bottom, keeping the directory |
+| Arrow keys | Move between panes |
+| `H` / `J` / `K` / `L` | Resize left / down / up / right |
+| `z` | Toggle pane zoom |
+| `m` | Toggle mouse support |
+| `[` | Enter scrollback and copy mode |
+| `r` | Reload the activated tmux configuration |
+| `F` | Open tmux-fzf to search and manage sessions, windows, panes, and bindings |
+| `?` | Show all bindings |
+
+In copy mode, use `Ctrl-Space` to begin a selection and `Alt-w` or Enter to copy.
+Mouse selections also copy. On macOS this uses `pbcopy`; on Linux, tmux sends the
+clipboard through the attached terminal using OSC 52, including over SSH when supported.
+Windows and panes start at 1, and scrollback retains 50,000 lines per pane.
+
+[tmux-fzf](https://github.com/sainnhe/tmux-fzf) opens in a popup with previews.
+Use Tab to select multiple items where supported, and Escape to close it.
+Home Manager installs the plugin through Nix.
+
+After switching the Nix configuration, load it into an existing tmux server with
+`tmux source-file ~/.config/tmux/tmux.conf`. After this first reload, `Ctrl-b r`
+reloads future updates. The default terminal and shell settings take effect in
+new panes.
+
 ## Checking the Linux builder
 
 ```sh
@@ -136,6 +172,7 @@ Athena builds also depend on network access to `athena.fibo` and SSH authenticat
 | [flake.lock](flake.lock) | Exact dependency revisions |
 | [darwin.nix](darwin.nix) | macOS preferences, machine-wide packages, Nix services, fonts, and system configuration |
 | [home.nix](home.nix) | User packages, shell, editor, Git, SSH, and terminal settings |
+| [tmux.nix](tmux.nix) | tmux behavior, bindings, clipboard integration, and status bar |
 | [starship.nix](starship.nix) | Prompt configuration |
 | [modules/build-machines.nix](modules/build-machines.nix) | VZ guest resources and Athena build routing |
 | [modules/niks3.nix](modules/niks3.nix) | Cache access, uploads, and token decryption |
