@@ -351,6 +351,8 @@ in
       end
 
       return {
+         font_dirs = { "${pkgs.nerd-fonts.jetbrains-mono}/share/fonts/truetype/NerdFonts/JetBrainsMono" },
+         font = wezterm.font "JetBrainsMono Nerd Font Mono",
          font_size = 13,
          window_background_opacity = 0.95,
          macos_window_background_blur = 20,
@@ -364,6 +366,7 @@ in
     package = pkgs.ghostty-bin;
     enableFishIntegration = true;
     settings = {
+      font-family = "JetBrainsMono Nerd Font Mono";
       cursor-style = "block";
       cursor-style-blink = "false";
       shell-integration-features = "no-cursor";
