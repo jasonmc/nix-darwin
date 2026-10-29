@@ -16,6 +16,9 @@ The declarative setup for `Jasons-MacBook-Pro`: macOS settings, applications, de
 
 Homebrew is disabled. Home Manager copies macOS app bundles rather than linking them. Automatic Nix garbage collection removes generations older than 14 days; store optimisation runs separately.
 
+Ghostty, WezTerm, and bat use Catppuccin Latte in light mode and Mocha in dark
+mode. Starship, tmux, and btop use Mocha. Delta uses its automatic light/dark defaults.
+
 ## How builds fit together
 
 ```mermaid

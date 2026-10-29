@@ -15,6 +15,10 @@ let
       exec ${lib.getExe' editor "emacsclient"} --tty --alternate-editor= "$@"
     '';
   };
+  catppuccinThemes = pkgs.catppuccin.override {
+    variant = "mocha";
+    themeList = [ "btop" ];
+  };
 in
 {
   # Home Manager needs a bit of information about you and the paths it should
@@ -184,8 +188,8 @@ in
     enable = true;
     config = {
       theme = "auto:system";
-      theme-dark = "1337";
-      theme-light = "Monokai Extended Light";
+      theme-dark = "Catppuccin Mocha";
+      theme-light = "Catppuccin Latte";
     };
   };
 
@@ -209,6 +213,8 @@ in
   programs.fish = {
     enable = true;
     interactiveShellInit = ''
+      fish_config theme choose catppuccin-mocha
+
       ${pkgs.nix-your-shell}/bin/nix-your-shell fish | source
       functions --copy nix __nix_your_shell_nix
       functions --copy nix-shell __nix_your_shell_nix_shell
@@ -280,10 +286,13 @@ in
   programs.btop = {
     enable = true;
     settings = {
-      color_theme = "tokyo-night";
+      color_theme = "catppuccin_mocha";
       theme_background = true;
     };
   };
+
+  xdg.configFile."btop/themes/catppuccin_mocha.theme".source =
+    "${catppuccinThemes}/btop/catppuccin_mocha.theme";
 
   programs.git = {
     enable = true;
@@ -351,9 +360,9 @@ in
 
       function scheme_for_appearance(appearance)
          if appearance:find "Dark" then
-            return "OneDark (base16)"
+            return "Catppuccin Mocha"
          else
-            return "OneLight (Gogh)"
+            return "Catppuccin Latte"
          end
       end
 
@@ -380,7 +389,7 @@ in
       notify-on-command-finish = "always";
       notify-on-command-finish-action = "no-bell,notify";
       notify-on-command-finish-after = "45s";
-      theme = "light:Monokai Pro Light Sun,dark:Ghostty Default Style Dark";
+      theme = "light:Catppuccin Latte,dark:Catppuccin Mocha";
       quit-after-last-window-closed = true;
       background-opacity = 0.95;
       background-blur = true;
