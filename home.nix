@@ -8,6 +8,13 @@
 let
   isDarwin = pkgs.stdenv.hostPlatform.isDarwin;
   editor = if isDarwin then pkgs.emacs else pkgs.emacs-nox;
+  editorClient = pkgs.writeShellApplication {
+    name = "edit";
+    runtimeInputs = [ editor ];
+    text = ''
+      exec ${lib.getExe' editor "emacsclient"} --tty --alternate-editor= "$@"
+    '';
+  };
 in
 {
   # Home Manager needs a bit of information about you and the paths it should
@@ -45,6 +52,7 @@ in
     # '')
 
     editor
+    editorClient
     pkgs.grc
     pkgs.fishPlugins.grc
     pkgs.vim
@@ -151,9 +159,8 @@ in
   #  /etc/profiles/per-user/jason/etc/profile.d/hm-session-vars.sh
   #
   home.sessionVariables = {
-    # EDITOR = "emacs";
-    EDITOR = lib.getExe editor;
-    VISUAL = lib.getExe editor;
+    EDITOR = lib.getExe editorClient;
+    VISUAL = lib.getExe editorClient;
   };
 
   # Let Home Manager install and manage itself.
@@ -299,7 +306,7 @@ in
       };
       init.defaultBranch = "master";
       push.default = "current";
-      core.editor = "${lib.getExe' editor "emacsclient"} -t -a ${lib.getExe editor}";
+      core.editor = lib.getExe editorClient;
       merge.conflictstyle = "zdiff3";
       diff.tool = "difftastic";
       difftool.difftastic.cmd = "${lib.getExe pkgs.difftastic} $LOCAL $REMOTE";
