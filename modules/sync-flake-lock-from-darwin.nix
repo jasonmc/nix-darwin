@@ -22,9 +22,25 @@ let
         target_lock="$TARGET_DIR/flake.lock"
         central_lock="${selfPath}/flake.lock"
 
+        # Compare the requested source, not the pinned revision we want to sync.
+        if ! ${jq}/bin/jq -e \
+          --slurpfile central "$central_lock" \
+          '.nodes[.nodes[.root].inputs.nixpkgs].original as $target
+           | $central[0] as $host
+           | $host.nodes[$host.nodes[$host.root].inputs.nixpkgs].original as $source
+           | ($target | type) == "object"
+             and ($source | type) == "object"
+             and $target == $source' \
+          "$target_lock" > /dev/null; then
+          echo "error: $target_lock nixpkgs source differs from the host (or is missing)" >&2
+          echo "       use the same nixpkgs source and branch as $central_lock" >&2
+          exit 1
+        fi
+
         ${jq}/bin/jq \
           --slurpfile central "$central_lock" \
-          '.nodes.nixpkgs = $central[0].nodes.nixpkgs' \
+          '.nodes[.nodes[.root].inputs.nixpkgs] =
+             ($central[0] as $host | $host.nodes[$host.nodes[$host.root].inputs.nixpkgs])' \
           "$target_lock" > "$tmp"
 
         mv "$tmp" "$TARGET_DIR/flake.lock"

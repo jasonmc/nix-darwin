@@ -95,6 +95,8 @@ The installed `sync-flake-lock-from-darwin` helper copies **only the `nixpkgs` l
 sync-flake-lock-from-darwin /path/to/another/flake
 ```
 
+It refuses to modify the target lock file unless its nixpkgs input requests the same source and branch as the host. Different pinned revisions are allowed so they can be synchronized.
+
 It uses the installed snapshot, so switch after updating this repository before using the helper to propagate the new pin.
 
 ## Using tmux
