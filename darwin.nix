@@ -20,9 +20,6 @@
     ];
   };
 
-  # Use a custom configuration.nix location.
-  environment.darwinConfig = "$HOME/code/nix-darwin";
-
   ids.gids.nixbld = 30000;
 
   nix = {

@@ -4,7 +4,7 @@
 
 The declarative setup for `Jasons-MacBook-Pro`: macOS settings, applications, development tools, shell configuration, and Linux builders, pinned together by one flake lockfile.
 
-[nix-darwin](https://github.com/nix-darwin/nix-darwin) manages the system. [Home Manager](https://github.com/nix-community/home-manager) manages Jason’s user environment. Both share the same `nixpkgs-unstable` package set.
+[nix-darwin](https://github.com/nix-darwin/nix-darwin) manages the system. [Home Manager](https://github.com/nix-community/home-manager) manages Jason’s user environment. Both share the same `nixpkgs` package set.
 
 ## What’s inside
 
