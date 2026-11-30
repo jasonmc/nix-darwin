@@ -95,7 +95,13 @@ The installed `sync-flake-lock-from-darwin` helper copies **only the `nixpkgs` l
 sync-flake-lock-from-darwin /path/to/another/flake
 ```
 
-It refuses to modify the target lock file unless its nixpkgs input requests the same source and branch as the host. Different pinned revisions are allowed so they can be synchronized.
+By default, it refuses to modify the target lock file unless its nixpkgs input requests the same source and branch as the host. Different pinned revisions are allowed so they can be synchronized.
+
+Pass `-m` / `--migrate` to also rewrite the target `flake.nix` nixpkgs branch URL to match the host (for example, migrating a `nixpkgs-unstable` or older release flake onto the host's current `nixpkgs-26.11` branch):
+
+```sh
+sync-flake-lock-from-darwin --migrate /path/to/another/flake
+```
 
 It uses the installed snapshot, so switch after updating this repository before using the helper to propagate the new pin.
 
