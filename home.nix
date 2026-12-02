@@ -125,6 +125,7 @@ in
     pkgs.utm
     pkgs.rectangle
     pkgs.age-plugin-se
+    pkgs.age-plugin-yubikey
     pkgs.vlc-bin
     pkgs.rapidraw
     pkgs.fixepub
